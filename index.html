@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sherwin Cadenas — The Quiet Contract: Building Software Under RA No. 10173</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="seal">REPUBLIC<br>OF THE<br>PHILIPPINES</div>
+  <div class="eyebrow">Sherwin Cadenas — Security, Assurance &amp; Computing — Field Notes</div>
+  <h1>The Quiet Contract: What RA No. 10173 Actually Asks of the Developer</h1>
+  <p class="dek">Every sign-up form is a small promise. The Data Privacy Act is what happens when that promise gets written into law — and it applies to a weekend project as much as it does to a bank.</p>
+  <div class="byline">By Sherwin Cadenas · 1,100+ words · privacy &amp; compliance</div>
+</header>
+
+<main>
+
+<p>Most developers meet the Data Privacy Act of 2012 (Republic Act No. 10173) the way most people meet fire codes: after something has already gone wrong, when a faculty adviser, a client, or a user is asking hard questions about where their information went. That's backwards. RA 10173 isn't a checklist you consult after a breach — it's a design constraint that should shape a system before the first database table is created.</p>
+
+<p>The Act exists because personal data has weight. A student number, a phone number, a scanned ID, a photo of a GCash receipt — none of these are "just fields" in a schema. Each one is a small piece of someone's life that they handed over on the assumption it would be handled with care. RA 10173 is the legal shape of that assumption.</p>
+
+<h2><span class="num">01</span>Three Words That Do Most of the Work</h2>
+
+<p>Almost everything the law asks of a system traces back to three principles. Together they form the test any feature involving personal data has to pass before it ships.</p>
+
+<div class="pillars">
+  <div class="pillar">
+    <div class="n">Principle 1</div>
+    <h4>Transparency</h4>
+    <p>People must know what's collected, why, and who it's shared with — in plain language, not buried in a terms page no one reads.</p>
+  </div>
+  <div class="pillar">
+    <div class="n">Principle 2</div>
+    <h4>Legitimate Purpose</h4>
+    <p>Data can only be collected for a purpose that is lawful and disclosed in advance — not "we might need it someday."</p>
+  </div>
+  <div class="pillar">
+    <div class="n">Principle 3</div>
+    <h4>Proportionality</h4>
+    <p>Collect only what the stated purpose actually requires, and keep it only as long as that purpose needs it.</p>
+  </div>
+</div>
+
+<p>Proportionality is the one developers violate most casually, because it's the easiest to ignore under deadline pressure. An attendance app doesn't need a scanned ID; a membership form doesn't need a full GCash screenshot when a reference number would do. Every extra field collected "just in case" is a liability the moment it's stored, not a convenience.</p>
+
+<h2><span class="num">02</span>Two Roles, One Standard of Care</h2>
+
+<p>The law splits accountability across two roles, and most student and startup teams accidentally occupy both at once.</p>
+
+<h3>Personal Information Controller (PIC)</h3>
+<p>Whoever decides <em>what</em> data gets collected and <em>why</em>. If your team designed the sign-up form and chose which fields to require, you are the controller — full stop, regardless of team size or whether the app was "just a prototype."</p>
+
+<h3>Personal Information Processor (PIP)</h3>
+<p>Whoever actually handles the data on the controller's behalf — often a hosting provider, a payment gateway, or in a student project's case, the same three people wearing a different hat. The law does not let a processor claim ignorance either; both roles carry a duty of care.</p>
+
+<blockquote>Using an AI assistant to scaffold the backend faster doesn't change who's accountable for what that backend does with people's data. Speed doesn't transfer legal responsibility.</blockquote>
+
+<h2><span class="num">03</span>What Data Subjects Are Owed</h2>
+
+<p>The Act gives the people whose data you hold a specific, enforceable set of rights — not vague goodwill, but things they can actually ask a system to do.</p>
+
+<div class="rights">
+  <div class="right-chip"><strong>Right to Be Informed</strong>How and why their data is processed</div>
+  <div class="right-chip"><strong>Right to Access</strong>A copy of their own stored data</div>
+  <div class="right-chip"><strong>Right to Object</strong>Refuse processing they haven't consented to</div>
+  <div class="right-chip"><strong>Right to Erasure</strong>Have data deleted when no longer needed</div>
+  <div class="right-chip"><strong>Right to Rectify</strong>Correct inaccurate records</div>
+  <div class="right-chip"><strong>Right to Data Portability</strong>Receive their data in a usable format</div>
+  <div class="right-chip"><strong>Right to Damages</strong>Compensation for harm from mishandling</div>
+  <div class="right-chip"><strong>Right to File a Complaint</strong>Escalate to the National Privacy Commission</div>
+</div>
+
+<p>A useful design habit: for every data subject right above, a real system should be able to answer "how would a user actually do this?" If the honest answer is "email the developer and hope," that's a gap between the app and the law, not a technicality.</p>
+
+<h2><span class="num">04</span>What "Reasonable Security" Looks Like on Paper</h2>
+
+<p>The Act requires organizational, physical, and technical measures "reasonable and appropriate" to the sensitivity of the data held. It doesn't hand over a checklist, but a small system holding sensitive data can be honest with itself using something like a privacy label — what's collected, why, and under what safeguard.</p>
+
+<div class="label">
+  <div class="label-head">
+    <div class="kicker">Data Handling Summary — Sample Student Org App</div>
+    <h4>What's collected, and what it's for</h4>
+  </div>
+  <div class="label-row hd">
+    <div class="h">Data type</div><div class="h">Purpose</div><div class="h">Safeguard required</div>
+  </div>
+  <div class="label-row">
+    <div>Student number, name</div><div>Membership verification</div><div>Access control + audit log</div>
+  </div>
+  <div class="label-row">
+    <div>Phone number</div><div>Event communication</div><div>Restricted to org officers</div>
+  </div>
+  <div class="label-row">
+    <div>Uploaded ID photo</div><div>Identity verification only</div><div>Encrypted at rest, short retention</div>
+  </div>
+  <div class="label-row">
+    <div>Payment (GCash) reference</div><div>Fee confirmation</div><div>Masked display, encrypted storage</div>
+  </div>
+  <div class="label-foot">Anything without a listed purpose shouldn't be collected at all.</div>
+</div>
+
+<h2><span class="num">05</span>When Something Goes Wrong Anyway</h2>
+
+<p>No system is breach-proof, and the law doesn't pretend otherwise — it regulates what happens next. If a breach involves sensitive personal information and is likely to cause real harm, the clock starts immediately.</p>
+
+<div class="clock-block">
+  <div class="clock-num">72<span style="font-size:16px;">hrs</span></div>
+  <div class="clock-text">
+    <h4>The notification window</h4>
+    <p>Controllers must notify the National Privacy Commission and affected individuals within roughly 72 hours of learning about a qualifying breach — not 72 hours from when it happened, from when the team found out. Delay in discovery is not a defense; it's a second failure.</p>
+  </div>
+</div>
+
+<p>This is why logging and monitoring aren't optional extras bolted on for "enterprise" software. A team that can't tell, quickly and confidently, who accessed what and when, cannot meet this obligation even if they want to.</p>
+
+<h2><span class="num">06</span>Why This Matters Before the Deadline, Not After</h2>
+
+<p>Penalties under RA 10173 range from fines to imprisonment for serious violations, and liability attaches to the people who made the design decisions — not to "the app" as an abstraction. That's uncomfortable for a student project, but it's also the point: the law treats a hackathon prototype that collects real IDs exactly the same as it treats a bank, once real people's data is actually flowing through it.</p>
+
+<p>The practical takeaway for anyone building software in the Philippines — student, freelancer, or founder — is small but firm: before a single field goes into a form, ask what it's for, whether it's really needed, who will be able to see it, and what happens if it leaks. Answering those four questions honestly, before the first commit, is most of what compliance actually is. Everything else in the Act is just what happens when a team skips that step.</p>
+
+</main>
+
+<footer>
+  <span>Sherwin Cadenas · Security, Assurance &amp; Computing — post-prelim coverage · data privacy &amp; RA No. 10173</span>
+</footer>
+
+</body>
+</html>
